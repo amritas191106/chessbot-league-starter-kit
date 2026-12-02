@@ -75,7 +75,7 @@ python play_local.py --vs greedy --show       # print every move
 python play_local.py --vs human               # play against your bot yourself
 python play_local.py --vs level2 --pgn g.pgn  # save games (replay at lichess.org/paste)
 python play_local.py --time 1.0               # Round 2 time limit
-python play_local.py --variant threecheck     # play under different rules
+python play_local.py --variant 3check     # play under different rules
 python play_local.py --list-variants          # which rule variants exist
 ```
 

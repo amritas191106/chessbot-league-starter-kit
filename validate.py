@@ -6,7 +6,7 @@ You only get one submission -- run this on your final zip before uploading.
   python validate.py                      # checks submission.zip
   python validate.py my_submission.zip
   python validate.py my_bot               # checks a folder (before zipping)
-  python validate.py --round 3 --variant threecheck finals.zip   # finals resubmission
+  python validate.py --round 3 --variant 3check finals.zip   # finals resubmission
 
 What it checks
   1. Structure   bot.py at the top level of the zip, size <= 2 MB, allowed file types
@@ -120,8 +120,12 @@ def prepare(path, workdir):
             fail("no bot.py at the top level of the submission")
         return None
     ok("bot.py is at the top level")
-    if not (sub / "README.md").is_file():
+    readme = sub / "README.md"
+    if not readme.is_file():
         warn("no README.md describing your approach (required by the rules)")
+    elif "<your team name>" in readme.read_text(encoding="utf-8", errors="replace"):
+        warn("README.md still has the template's <your team name>: fill in your team name, "
+             "members and approach (required by the rules)")
     return sub
 
 
@@ -150,7 +154,7 @@ def main():
     ap.add_argument("--round", type=int, choices=[1, 2, 3], default=1,
                     help="use this round's time limit (default 1: the strictest)")
     ap.add_argument("--variant", default="standard",
-                    help="play the full games under this rule variant (finals), e.g. threecheck")
+                    help="play the full games under this rule variant (finals), e.g. 3check")
     args = ap.parse_args()
     global TIME
     TIME = config.TIME_PER_MOVE[f"round{args.round}"]

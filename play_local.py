@@ -11,7 +11,7 @@ Examples
   python play_local.py --me examples/greedy_bot.py --vs examples/random_bot.py
   python play_local.py --vs level2 --time 1.0       # Round 2 time limit
   python play_local.py --vs level1 --pgn games.pgn  # save the games
-  python play_local.py --variant threecheck         # play under changed rules (finals practice)
+  python play_local.py --variant 3check         # play under changed rules (finals practice)
   python play_local.py --list-variants              # which rule variants exist
   python play_local.py --vs stockfish1500           # practise vs Stockfish (needs Stockfish installed)
 
@@ -64,7 +64,7 @@ def main():
     ap.add_argument("--position", type=int, default=None, help="use one Chess960 position for every game (0-959; 518 = normal chess)")
     ap.add_argument("--show", action="store_true", help="print every move")
     ap.add_argument("--pgn", help="save all games to this PGN file")
-    ap.add_argument("--variant", default="standard", help="rule variant, e.g. threecheck (see --list-variants)")
+    ap.add_argument("--variant", default="standard", help="rule variant, e.g. 3check (see --list-variants)")
     ap.add_argument("--list-variants", action="store_true", help="list the rule variants and exit")
     ap.add_argument("--stockfish", help="path to the Stockfish program, if it isn't found automatically")
     args = ap.parse_args()

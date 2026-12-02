@@ -4,7 +4,7 @@ Builds submission.zip from your bot folder -- the right way -- and validates it.
 
   python make_submission.py               # zips my_bot/ into submission.zip, then validates
   python make_submission.py path/to/bot   # zip a different folder
-  python make_submission.py --round 3 --variant threecheck   # finals: validate under the new rules
+  python make_submission.py --round 3 --variant 3check   # finals: validate under the new rules
 
 The zip contains the CONTENTS of the folder (bot.py at the top level),
 without caches or hidden files. Upload the resulting submission.zip on the
@@ -21,7 +21,7 @@ SKIP_PARTS = {"__pycache__", ".git", ".ipynb_checkpoints", ".DS_Store", "__MACOS
 
 
 def main():
-    # A folder may come first; options (e.g. --round 3 --variant threecheck) are passed to validate.py.
+    # A folder may come first; options (e.g. --round 3 --variant 3check) are passed to validate.py.
     args = sys.argv[1:]
     folder_arg = args.pop(0) if args and not args[0].startswith("-") else KIT / "my_bot"
     folder = Path(folder_arg).resolve()
@@ -45,7 +45,7 @@ def main():
     for p in files:
         print("  ", p.relative_to(folder).as_posix())
     print(f"Size: {out.stat().st_size / 1024:.0f} KB\n")
-    print("Now validating it exactly as the arena will run it...\n")
+    print("Now validating it exactly as the arena will run it...\n", flush=True)
 
     code = subprocess.call([sys.executable, str(KIT / "validate.py"), str(out), *args])
     if code == 0:
